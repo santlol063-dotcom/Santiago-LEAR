@@ -44,7 +44,7 @@ const grandes = await Promise.all(galeria.map(([img]) => getImage({ src: img, wi
         <h1 class="mt-4 text-4xl md:text-6xl">Una empresa familiar que fabrica empaques desde {negocio.fundacion}</h1>
         <p class="mt-4 text-lg text-tinta/80">{negocio.razonSocial} forma parte de un grupo de empresas dedicadas a las artes gráficas. Nació en {negocio.fundacion} del crecimiento de nuestro grupo, Servicios Gráficos Integrados, que suma más de 25 años en el ramo de la impresión.</p>
         <p class="mt-3 text-lg text-tinta/80">Nuestra filosofía es integrar en un mismo sitio todos los procesos de la impresión offset, para ofrecer mejor calidad, tiempos de entrega y precios.</p>
-        <p class="mt-3 rounded-md border border-dashed border-magenta/50 bg-white p-3 text-sm text-tinta/70">[HISTORIA DE LA FAMILIA POR CONFIRMAR: quién fundó la empresa, cómo empezó y qué la distingue.]</p>
+        {negocio.historiaFamilia && negocio.historiaFamilia.split('\n').map((t) => <p class="mt-3 text-lg text-tinta/80">{t}</p>)}
       </div>
       <Image src={general} alt="Nave de producción de Impresos LEAR con máquinas y pedidos en proceso" widths={[600, 900, 1300]} sizes="(min-width: 1024px) 560px, 94vw" class="aspect-[4/3] w-full rounded-lg object-cover shadow-lg" loading="eager" />
     </div>

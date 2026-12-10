@@ -27,7 +27,7 @@ Edit `src/data/negocio.json`:
 - `whatsapp`: country code + number, digits only (`"525554434790"`). Every WhatsApp button uses it.
 - `whatsappMensaje`: the message pre-filled when someone taps WhatsApp.
 - `correo`: the sales email shown on the site. `correoDiseno`: the prepress/design email for large files.
-- `horario.dias` / `horario.texto`: hours as displayed. `horario.diasSchema`: the same days for Google, e.g. `["Monday","Tuesday","Wednesday","Thursday","Friday"]`.
+- `horario.dias` / `horario.texto`: hours as displayed (currently "Lunes a sábado", "8:00 a 17:00 h"). `horario.diasSchema`: the same days in English for Google.
 
 ### Add a product
 1. Put the photo in `src/assets/productos/`, e.g. `cajas-chocolates.jpg`. JPG or PNG, at least 1200 px wide, ideally on a white background. The site converts and resizes it automatically.
@@ -111,16 +111,12 @@ Search the project for `[` to find them all.
 
 | Placeholder | Where | Notes |
 |---|---|---|
-| `[DÍAS POR CONFIRMAR]` (business days) | `negocio.json` → `horario.dias` and `horario.diasSchema` | Hours 8:00–17:00 are confirmed; the days are not |
 | WhatsApp number not verified | `negocio.json` → `whatsapp`, `whatsappConfirmado` | Currently 55 5443 4790. **Test it**: if it has no WhatsApp, visitors see an error |
-| `[TIEMPO DE ENTREGA TÍPICO POR CONFIRMAR]` | `preguntas.json` | Typical lead time |
-| `[ENVÍOS Y ZONAS DE ENTREGA POR CONFIRMAR]` | `preguntas.json` | Do you deliver? Where? |
-| `[HISTORIA DE LA FAMILIA POR CONFIRMAR]` | `src/pages/nosotros.astro` | Short family story |
+| Family story (hidden until filled) | `negocio.json` → `historiaFamilia` | Write 1–3 short paragraphs (separate paragraphs with `\n`). The "Nosotros" page shows it automatically once it isn't empty |
 | `[FECHA DE PUBLICACIÓN POR CONFIRMAR]` | `src/pages/aviso-de-privacidad.astro` | Date the privacy notice is published |
 | Google Analytics ID `G-XXXXXXXXXX` | `negocio.json` → `ga4` | See section 4 |
 | Website address `impresoslear.netlify.app` | `negocio.json` → `sitioUrl` | Replace once the real domain is connected |
 | Map coordinates (`geo`) | `negocio.json` → `geo` | Optional. Copy them from the Google Business Profile once it exists |
-| Max print format "72 × 103 cm" | `negocio.json` → `formatoMaximo` | The equipment list in the company CV says 0.72 × 1.02 m. Confirm which is right |
 
 ### Please have the owner review
 - **Privacy notice** (`/aviso-de-privacidad/`). It is a standard template written for Mexico's data-protection law (LFPDPPP), and it uses `direccion@impresoslear.com` as the privacy contact. A lawyer or the owner should review it before launch.

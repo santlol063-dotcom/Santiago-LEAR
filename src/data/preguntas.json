@@ -1,14 +1,41 @@
 {
   "_LEEME": "Preguntas frecuentes. Edita las respuestas aquí; las que tienen corchetes [ ] están pendientes de confirmar.",
   "preguntas": [
-    { "p": "¿Cuál es el pedido mínimo?", "r": "Depende del tipo de caja, su tamaño y el tipo de impresión. Cuéntanos tu proyecto y en tu cotización te confirmamos el mínimo para tu producto." },
-    { "p": "¿Cuánto tardan en entregar mi pedido?", "r": "El tiempo depende de la cantidad, los materiales y los acabados. [TIEMPO DE ENTREGA TÍPICO POR CONFIRMAR]. En tu cotización te confirmamos la fecha de entrega." },
-    { "p": "¿Hacen el diseño de mi caja?", "r": "Sí. Nuestro departamento de preprensa revisa y corrige tus archivos, y si aún no tienes diseño te ayudamos a desarrollarlo. Puedes enviar tus archivos a diseno@impresoslear.com." },
-    { "p": "¿Puedo ver una muestra antes de producir?", "r": "Sí. Te entregamos un dummy sin costo para que valides la estructura y las medidas de tu caja antes de producir. También hacemos pruebas de color." },
-    { "p": "¿Qué materiales manejan?", "r": "Cartón caple, cartulina multicapa, cartón chileno, cartulina sulfatada y cartones y cartulinas metalizados de 12 a 24 pts, además de microcorrugado en flauta B, C, E y F y doble pared. Utilizamos materiales con clasificación de grado alimenticio." },
-    { "p": "¿Qué acabados ofrecen?", "r": "Laminado plástico mate o brillante, barniz mate o brillante acuoso o UV (a plasta o a registro), ventana de acetato, hot stamping, realce y termosellante para blister pack." },
-    { "p": "¿Hacen envíos o entregas?", "r": "[ENVÍOS Y ZONAS DE ENTREGA POR CONFIRMAR]. Pregúntanos al cotizar y te decimos la mejor opción para tu pedido." },
-    { "p": "¿Están certificados?", "r": "Sí. Contamos con certificación ISO 9001:2015 en gestión de la calidad para la fabricación y distribución de cajas, fajillas, folders, tableros, exhibidores, carteras, calcomanías y bolsas de cartón y papel." },
-    { "p": "¿Dónde están ubicados?", "r": "Estamos en Calle Morelos 555-A, Col. El Vergel, Alcaldía Iztapalapa, Ciudad de México, C.P. 09880." }
+    {
+      "p": "¿Cuál es el pedido mínimo?",
+      "r": "Depende del tipo de caja, su tamaño y el tipo de impresión. Cuéntanos tu proyecto y en tu cotización te confirmamos el mínimo para tu producto."
+    },
+    {
+      "p": "¿Cuánto tardan en entregar mi pedido?",
+      "r": "Depende del producto, la cantidad, los materiales y los acabados. En tu cotización te confirmamos la fecha de entrega de tu pedido."
+    },
+    {
+      "p": "¿Hacen el diseño de mi caja?",
+      "r": "Sí. Nuestro departamento de preprensa revisa y corrige tus archivos, y si aún no tienes diseño te ayudamos a desarrollarlo. Puedes enviar tus archivos a diseno@impresoslear.com."
+    },
+    {
+      "p": "¿Puedo ver una muestra antes de producir?",
+      "r": "Sí. Te entregamos un dummy sin costo para que valides la estructura y las medidas de tu caja antes de producir. También hacemos pruebas de color."
+    },
+    {
+      "p": "¿Qué materiales manejan?",
+      "r": "Cartón caple, cartulina multicapa, cartón chileno, cartulina sulfatada y cartones y cartulinas metalizados de 12 a 24 pts, además de microcorrugado en flauta B, C, E y F y doble pared. Utilizamos materiales con clasificación de grado alimenticio."
+    },
+    {
+      "p": "¿Qué acabados ofrecen?",
+      "r": "Laminado plástico mate o brillante, barniz mate o brillante acuoso o UV (a plasta o a registro), ventana de acetato, hot stamping, realce y termosellante para blister pack."
+    },
+    {
+      "p": "¿Entregan el pedido?",
+      "r": "Sí, entregamos tu pedido. Al cotizar, cuéntanos a dónde lo necesitas y te confirmamos los detalles de la entrega."
+    },
+    {
+      "p": "¿Están certificados?",
+      "r": "Sí. Contamos con certificación ISO 9001:2015 en gestión de la calidad para la fabricación y distribución de cajas, fajillas, folders, tableros, exhibidores, carteras, calcomanías y bolsas de cartón y papel."
+    },
+    {
+      "p": "¿Dónde están ubicados?",
+      "r": "Estamos en Calle Morelos 555-A, Col. El Vergel, Alcaldía Iztapalapa, Ciudad de México, C.P. 09880."
+    }
   ]
 }

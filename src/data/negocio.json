@@ -27,14 +27,21 @@
     "lng": null
   },
   "horario": {
-    "dias": "[DÍAS POR CONFIRMAR]",
-    "diasSchema": [],
+    "dias": "Lunes a sábado",
+    "diasSchema": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
     "abre": "08:00",
     "cierra": "17:00",
     "texto": "8:00 a 17:00 h"
   },
-  "tiempoEntrega": "[TIEMPO DE ENTREGA POR CONFIRMAR]",
-  "entregas": "[ENVÍOS / ENTREGAS POR CONFIRMAR]",
+  "tiempoEntrega": "Depende del producto",
+  "entregas": "Sí",
   "formatoMaximo": "72 × 103 cm",
   "iso": {
     "norma": "ISO 9001:2015",
@@ -42,5 +49,6 @@
     "numero": "24MS240901",
     "vigencia": "24 de septiembre de 2027"
   },
-  "ga4": "G-XXXXXXXXXX"
+  "ga4": "G-XXXXXXXXXX",
+  "historiaFamilia": ""
 }
