@@ -11,7 +11,7 @@ const url = `/productos/${p.id}/`;
 ---
 <article class="group flex flex-col overflow-hidden rounded-lg border border-papel-200 bg-white transition-shadow hover:shadow-lg" data-categoria={p.categoria}>
   <a href={grande.src} data-lightbox data-alt={p.alt} class="relative flex aspect-[4/3] items-center justify-center bg-papel p-5" aria-label={`Ver foto ampliada: ${p.alt}`}>
-    <Picture src={foto} alt={p.alt} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw" class="h-full w-full object-contain mix-blend-multiply" loading="lazy" />
+    <Picture fallbackFormat="webp" src={foto} alt={p.alt} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw" class="h-full w-full object-contain mix-blend-multiply" loading="lazy" />
     <span class="absolute left-3 top-3 rounded bg-white/90 px-2 py-1 text-xs font-semibold text-azul-700">{nombreCategoria(p.categoria)}</span>
   </a>
   <div class="flex flex-1 flex-col p-5">

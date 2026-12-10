@@ -41,13 +41,13 @@ const schema = {
       <div class="mt-6 grid gap-10 lg:grid-cols-2">
         <div>
           <a href={grandes[0].src} data-lightbox data-alt={p.alt} class="flex aspect-[4/3] items-center justify-center rounded-lg bg-papel p-6" aria-label="Ver foto ampliada">
-            <Picture src={fotos[0]} alt={p.alt} formats={['avif', 'webp']} widths={[480, 720, 1000]} sizes="(min-width: 1024px) 560px, 92vw" class="h-full w-full object-contain mix-blend-multiply" loading="eager" fetchpriority="high" />
+            <Picture fallbackFormat="webp" src={fotos[0]} alt={p.alt} formats={['avif', 'webp']} widths={[480, 720, 1000]} sizes="(min-width: 1024px) 560px, 92vw" class="h-full w-full object-contain mix-blend-multiply" loading="eager" fetchpriority="high" />
           </a>
           {fotos.length > 1 && (
             <ul class="mt-3 grid grid-cols-3 gap-3">
               {fotos.slice(1).map((f, i) => (
                 <li><a href={grandes[i + 1].src} data-lightbox data-alt={`${p.nombre}, foto ${i + 2}`} class="flex aspect-[4/3] items-center justify-center rounded-md bg-papel p-2" aria-label={`Ver foto ${i + 2} ampliada`}>
-                  <Picture src={f} alt={`${p.nombre}, foto ${i + 2}`} formats={['avif', 'webp']} widths={[200, 400]} sizes="180px" class="h-full w-full object-contain mix-blend-multiply" loading="lazy" />
+                  <Picture fallbackFormat="webp" src={f} alt={`${p.nombre}, foto ${i + 2}`} formats={['avif', 'webp']} widths={[200, 400]} sizes="180px" class="h-full w-full object-contain mix-blend-multiply" loading="lazy" />
                 </a></li>
               ))}
             </ul>

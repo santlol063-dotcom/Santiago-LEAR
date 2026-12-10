@@ -71,7 +71,7 @@ const trabajos = [
         <p class="mt-4 text-sm text-tinta/70">¿Prefieres llamar? <a href={enlaceTelefono} data-track="phone_click" data-ubicacion="hero" class="font-semibold text-azul-700 underline underline-offset-2">{negocio.telefono}</a></p>
       </div>
       <div class="relative">
-        <Picture src={collage} alt="Muestra de cajas plegadizas, exhibidores, bolsas y fajillas fabricadas por Impresos LEAR" formats={['avif', 'webp']} widths={[480, 760, 1100, 1500]} sizes="(min-width: 1024px) 560px, 94vw" loading="eager" fetchpriority="high" class="h-auto w-full drop-shadow-xl" />
+        <Picture fallbackFormat="webp" src={collage} alt="Muestra de cajas plegadizas, exhibidores, bolsas y fajillas fabricadas por Impresos LEAR" formats={['avif', 'webp']} widths={[480, 760, 1100, 1500]} sizes="(min-width: 1024px) 560px, 94vw" loading="eager" fetchpriority="high" class="h-auto w-full drop-shadow-xl" />
       </div>
     </div>
     <FranjaCMYK />
@@ -176,7 +176,7 @@ const trabajos = [
       <ul class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
         {trabajos.map(([f, alt]) => (
           <li class="flex aspect-[4/3] items-center justify-center rounded-lg bg-papel p-4">
-            <Picture src={fotoProducto(f)} alt={alt} formats={['avif', 'webp']} widths={[300, 480, 640]} sizes="(min-width: 768px) 270px, 46vw" class="h-full w-full object-contain mix-blend-multiply" loading="lazy" />
+            <Picture fallbackFormat="webp" src={fotoProducto(f)} alt={alt} formats={['avif', 'webp']} widths={[300, 480, 640]} sizes="(min-width: 768px) 270px, 46vw" class="h-full w-full object-contain mix-blend-multiply" loading="lazy" />
           </li>
         ))}
       </ul>
