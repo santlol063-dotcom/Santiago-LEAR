@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/marca/logo-lear.png';
+import Icono from './Icono.astro';
+import FranjaCMYK from './FranjaCMYK.astro';
+import { negocio, enlaceTelefono } from '../lib/sitio';
+
+const nav = [
+  { href: '/productos/', texto: 'Productos' },
+  { href: '/nosotros/', texto: 'Nosotros' },
+  { href: '/preguntas-frecuentes/', texto: 'Preguntas' },
+  { href: '/contacto/', texto: 'Contacto' },
+];
+const actual = Astro.url.pathname;
+---
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 shadow-[0_1px_0_rgba(0,0,0,0.08)]">
+  <FranjaCMYK class="h-1" />
+  <div class="contenedor flex h-16 items-center gap-4 md:h-20">
+    <a href="/" class="shrink-0" aria-label={`${negocio.nombre}, ir al inicio`}>
+      <Image src={logo} alt={`Logotipo de ${negocio.nombre}`} width={110} class="h-auto w-[84px] md:w-[110px]" loading="eager" />
+    </a>
+
+    <nav aria-label="Principal" class="ml-6 hidden lg:block">
+      <ul class="flex gap-7 font-medium">
+        {nav.map((i) => (
+          <li><a href={i.href} aria-current={actual.startsWith(i.href) ? 'page' : undefined} class="py-2 hover:text-azul-700 aria-[current=page]:text-azul-700 aria-[current=page]:underline underline-offset-8 decoration-2">{i.texto}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2 sm:gap-3">
+      <a href={enlaceTelefono} data-track="phone_click" data-ubicacion="header" class="hidden items-center gap-2 font-semibold hover:text-azul-700 md:inline-flex">
+        <Icono nombre="telefono" class="size-5 text-azul" /> {negocio.telefono}
+      </a>
+      <a href={enlaceTelefono} data-track="phone_click" data-ubicacion="header" class="inline-flex size-11 items-center justify-center rounded-md border border-papel-200 md:hidden" aria-label={`Llamar al ${negocio.telefono}`}>
+        <Icono nombre="telefono" class="size-5 text-azul-700" />
+      </a>
+      <a href="/cotizacion/" class="btn-cotizar !min-h-11 !px-4 !py-2">Cotizar</a>
+      <button id="menu-boton" type="button" class="inline-flex size-11 items-center justify-center rounded-md border border-papel-200 lg:hidden" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+        <Icono nombre="menu" class="size-6" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="menu-movil" aria-label="Menú móvil" class="hidden border-t border-papel-200 bg-white lg:hidden">
+    <ul class="contenedor flex flex-col py-2 text-lg font-medium">
+      {nav.map((i) => <li><a href={i.href} class="block py-3">{i.texto}</a></li>)}
+      <li><a href="/cotizacion/" class="block py-3 font-semibold text-azul-700">Solicitar cotización</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const b = document.getElementById('menu-boton');
+  const m = document.getElementById('menu-movil');
+  b?.addEventListener('click', () => {
+    const abierto = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!abierto));
+    b.setAttribute('aria-label', abierto ? 'Abrir menú' : 'Cerrar menú');
+    m?.classList.toggle('hidden', abierto);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && b?.getAttribute('aria-expanded') === 'true') { b.click(); b.focus(); }
+  });
+</script>

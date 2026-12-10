@@ -1,0 +1,104 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { negocio, anios } from '../lib/sitio';
+import general from '../assets/planta/planta-vista-general-2.jpg';
+import iso from '../assets/marca/certificado-iso-9001.jpg';
+import kba from '../assets/planta/prensa-kba.jpg';
+import kbaDet from '../assets/planta/prensa-kba-detalle.jpg';
+import bobst from '../assets/planta/suajadora-bobst.jpg';
+import bobst2 from '../assets/planta/suajadora-bobst-2.jpg';
+import pegadora from '../assets/planta/pegadora.jpg';
+import pegadora2 from '../assets/planta/pegadora-2.jpg';
+import empalme from '../assets/planta/empalmadora.jpg';
+import guillotina from '../assets/planta/guillotina.jpg';
+import embarque from '../assets/planta/area-embarque.jpg';
+import terminado from '../assets/planta/producto-terminado.jpg';
+import fachada from '../assets/planta/fachada-oficinas.jpg';
+
+const equipos = [
+  { area: 'Preprensa', texto: 'Corrección de archivos, pruebas de color y dummies de empaques display y microcorrugados.', equipo: ['Plataforma Mac Pro', 'Plotter Epson Stylus Pro 7900', 'Plotter HP DesignJet Z9+'] },
+  { area: 'Impresión offset', texto: `Empaques display, folletos, cajas microcorrugadas, pósters y dípticos en caple, sulfatada, couché y cartulinas. Formato hasta ${negocio.formatoMaximo}.`, equipo: ['KBA de 7 colores más torre de barniz', 'KBA de 6 colores más torre de barniz', 'KBA de 5 colores'] },
+  { area: 'Suaje', texto: 'Troquelado de cajas de cartón, acetato y microcorrugado.', equipo: ['BOBST SPI 126-E, 0.90 × 1.26 m (desbarbe, realce y hot stamping)', 'BOBST Evoline-E, 0.72 × 1.02 m (desbarbe y realce)'] },
+  { area: 'Pegado', texto: 'Pegado de fondo automático, lineal, doble pared, 4 y 6 esquinas y ventana de acetato.', equipo: ['BOBST Media A-2', 'Jagenberg 125-1', 'Ventanadora automática Heiber + Schröder'] },
+  { area: 'Empalme', texto: 'Empaques microcorrugados y de doble pared.', equipo: ['Champion ASL 1300, 1.30 × 1.10 m (flauta B, C, E y F)'] },
+  { area: 'Acabados', texto: 'Laminado plástico mate y brillante grado alimenticio, barniz UV y base agua, termosellante para blister pack y corte.', equipo: ['2 laminadoras Folian 720', 'Barnizadora Planeta, 0.72 × 1.02 m', 'Guillotinas Gergec G5 (1.37 m) y Atlas (1.15 m)', 'Trilateral Muller Martini'] },
+];
+const galeria = [
+  [kba, 'Línea de impresión offset KBA'], [kbaDet, 'Unidades de color de la prensa KBA'], [bobst, 'Suajadora BOBST'], [bobst2, 'Suajadora BOBST con pila de pliegos'],
+  [pegadora, 'Pegadora de cajas'], [pegadora2, 'Pegadora de fondo automático'], [empalme, 'Empalmadora de microcorrugado'], [guillotina, 'Guillotina de corte programable'],
+  [embarque, 'Área de embarque con pedidos listos'], [terminado, 'Producto terminado empacado'],
+] as const;
+const grandes = await Promise.all(galeria.map(([img]) => getImage({ src: img, width: 1600, format: 'webp' })));
+---
+<Base
+  titulo="Nosotros: fabricantes de empaques de cartón desde 2001 | Impresos LEAR"
+  descripcion={`Impresos LEAR fabrica cajas plegadizas y empaques de cartón en Iztapalapa, CDMX, desde ${negocio.fundacion}. Planta con impresión offset, suaje, pegado y acabados. ISO 9001:2015.`}
+>
+  <section class="bg-papel">
+    <div class="contenedor grid gap-8 py-10 md:py-14 lg:grid-cols-2 lg:items-center">
+      <div>
+        <Migas items={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Nosotros' }]} />
+        <h1 class="mt-4 text-4xl md:text-6xl">Una empresa familiar que fabrica empaques desde {negocio.fundacion}</h1>
+        <p class="mt-4 text-lg text-tinta/80">{negocio.razonSocial} forma parte de un grupo de empresas dedicadas a las artes gráficas. Nació en {negocio.fundacion} del crecimiento de nuestro grupo, Servicios Gráficos Integrados, que suma más de 25 años en el ramo de la impresión.</p>
+        <p class="mt-3 text-lg text-tinta/80">Nuestra filosofía es integrar en un mismo sitio todos los procesos de la impresión offset, para ofrecer mejor calidad, tiempos de entrega y precios.</p>
+        <p class="mt-3 rounded-md border border-dashed border-magenta/50 bg-white p-3 text-sm text-tinta/70">[HISTORIA DE LA FAMILIA POR CONFIRMAR: quién fundó la empresa, cómo empezó y qué la distingue.]</p>
+      </div>
+      <Image src={general} alt="Nave de producción de Impresos LEAR con máquinas y pedidos en proceso" widths={[600, 900, 1300]} sizes="(min-width: 1024px) 560px, 94vw" class="aspect-[4/3] w-full rounded-lg object-cover shadow-lg" loading="eager" />
+    </div>
+  </section>
+
+  <section class="py-14">
+    <ul class="contenedor grid grid-cols-2 gap-6 md:grid-cols-4">
+      <li><p class="font-display text-5xl font-bold">{anios}</p><p class="text-tinta/70">años fabricando empaques</p></li>
+      <li><p class="font-display text-5xl font-bold">7</p><p class="text-tinta/70">colores en prensa offset más barniz</p></li>
+      <li><p class="font-display text-5xl font-bold">ISO</p><p class="text-tinta/70">9001:2015 en gestión de calidad</p></li>
+      <li><p class="font-display text-5xl font-bold">1</p><p class="text-tinta/70">mismo sitio para todo el proceso</p></li>
+    </ul>
+  </section>
+
+  <section class="bg-tinta py-14 text-white md:py-20">
+    <div class="contenedor grid gap-8 md:grid-cols-3">
+      <div><h2 class="text-3xl text-amarillo">Misión</h2><p class="mt-3 text-white/80">Ofrecer servicio a empresas y personas que requieren el desarrollo e impresión de sus empaques y otros trabajos impresos, brindándoles un servicio completo.</p></div>
+      <div><h2 class="text-3xl text-amarillo">Visión</h2><p class="mt-3 text-white/80">Ser una empresa ejemplo en el ramo de las artes gráficas en impresión, calidad, servicio, satisfacción y preferencia de nuestros clientes.</p></div>
+      <div><h2 class="text-3xl text-amarillo">Política de calidad</h2><p class="mt-3 text-white/80">Nos dedicamos a la fabricación y distribución de cajas, fajillas, folders, tableros, exhibidores, carteras, calcomanías, bolsas y similares en cartón y papel. Desde la Dirección General y todo el equipo, estamos comprometidos con cumplir los requerimientos de nuestros clientes, lograr su satisfacción y mejorar continuamente nuestro sistema de gestión de calidad.</p></div>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20">
+    <div class="contenedor">
+      <p class="eyebrow">Infraestructura</p>
+      <h2 class="mt-2 text-4xl md:text-5xl">Nuestra planta y equipo</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {equipos.map((e) => (
+          <article class="rounded-lg border border-papel-200 p-6">
+            <h3 class="text-2xl">{e.area}</h3>
+            <p class="mt-2 text-tinta/80">{e.texto}</p>
+            <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-tinta/70">{e.equipo.map((q) => <li>{q}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <ul class="mt-12 grid grid-cols-2 gap-3 md:grid-cols-5">
+        {galeria.map(([img, alt], i) => (
+          <li><a href={grandes[i].src} data-lightbox data-alt={alt} class="block overflow-hidden rounded-md" aria-label={`Ver foto ampliada: ${alt}`}>
+            <Image src={img} alt={alt} widths={[300, 500]} sizes="(min-width: 768px) 220px, 46vw" class="aspect-square w-full object-cover transition-transform hover:scale-105" loading="lazy" />
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-papel py-14">
+    <div class="contenedor grid items-center gap-8 md:grid-cols-[220px_1fr_320px]">
+      <Image src={iso} alt={`Certificado ${negocio.iso.norma} de Impresos LEAR emitido por ${negocio.iso.certificadora}`} widths={[220, 440]} sizes="220px" class="mx-auto w-[200px] rounded shadow-md" loading="lazy" />
+      <div>
+        <h2 class="text-3xl md:text-4xl">Calidad certificada {negocio.iso.norma}</h2>
+        <p class="mt-3 text-lg text-tinta/80">Nuestro sistema de gestión de calidad está certificado por {negocio.iso.certificadora} (certificado {negocio.iso.numero}), con vigencia al {negocio.iso.vigencia}. Además, utilizamos materiales con clasificación de grado alimenticio.</p>
+      </div>
+      <Image src={fachada} alt="Edificio de oficinas de Impresos LEAR" widths={[320, 640]} sizes="320px" class="hidden aspect-[4/3] w-full rounded-lg object-cover md:block" loading="lazy" />
+    </div>
+  </section>
+  <CtaFinal ubicacion="nosotros" />
+</Base>

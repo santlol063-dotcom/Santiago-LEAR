@@ -1,0 +1,29 @@
+---
+// Visor de fotos: cualquier enlace con data-lightbox abre su imagen en grande.
+---
+<dialog id="visor" class="m-auto max-h-[92dvh] max-w-[94vw] overflow-visible bg-transparent p-0 backdrop:bg-black/85" aria-label="Foto ampliada">
+  <figure class="relative">
+    <img id="visor-img" src="" alt="" class="max-h-[85dvh] max-w-[94vw] rounded-lg bg-white object-contain" />
+    <figcaption id="visor-txt" class="mt-3 text-center text-white"></figcaption>
+    <button type="button" id="visor-cerrar" class="absolute -top-3 -right-3 inline-flex size-11 items-center justify-center rounded-full bg-white text-tinta shadow-lg" aria-label="Cerrar foto">
+      <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </figure>
+</dialog>
+<script>
+  const d = document.getElementById('visor') as HTMLDialogElement;
+  const img = document.getElementById('visor-img') as HTMLImageElement;
+  const txt = document.getElementById('visor-txt')!;
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-lightbox]');
+    if (!a || !d.showModal) return;
+    e.preventDefault();
+    img.src = a.href;
+    img.alt = a.dataset.alt ?? '';
+    txt.textContent = a.dataset.alt ?? '';
+    d.showModal();
+  });
+  document.getElementById('visor-cerrar')!.addEventListener('click', () => d.close());
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  d.addEventListener('close', () => { img.src = ''; });
+</script>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import { negocio, enlaceWhatsApp, enlaceTelefono } from '../lib/sitio';
+---
+<Base titulo="¡Gracias! Recibimos tu solicitud | Impresos LEAR" descripcion="Recibimos tu solicitud de cotización." noindex>
+  <section class="bg-papel">
+    <div class="contenedor max-w-3xl py-16 text-center md:py-24">
+      <span class="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-whatsapp-700 text-white"><Icono nombre="check" class="size-9" /></span>
+      <h1 class="mt-6 text-4xl md:text-6xl">¡Gracias! Recibimos tu solicitud</h1>
+      <p class="mt-4 text-lg text-tinta/80">Revisaremos los datos de tu proyecto y te contactaremos para enviarte tu cotización. Nuestro horario de atención es {negocio.horario.dias}, {negocio.horario.texto}.</p>
+      <p class="mt-3 text-tinta/80">Si tienes archivos de diseño pesados, envíalos a <a class="font-semibold text-azul-700 underline" href={`mailto:${negocio.correoDiseno}`}>{negocio.correoDiseno}</a>.</p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href={enlaceWhatsApp('Hola, acabo de enviar una solicitud de cotización desde su sitio web.')} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="gracias" class="btn-whatsapp"><Icono nombre="whatsapp" /> Escribir por WhatsApp</a>
+        <a href={enlaceTelefono} data-track="phone_click" data-ubicacion="gracias" class="btn-borde"><Icono nombre="telefono" /> {negocio.telefono}</a>
+      </div>
+      <a href="/productos/" class="mt-8 inline-block font-semibold text-azul-700 underline">Seguir viendo productos</a>
+    </div>
+  </section>
+</Base>
+<script>
+  // Conversión: solicitud de cotización enviada
+  const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+  w.gtag?.('event', 'generate_lead', { form: 'cotizacion' });
+</script>

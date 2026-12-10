@@ -1,0 +1,197 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Migas from '../components/Migas.astro';
+import { catalogo, negocio, enlaceWhatsApp, enlaceTelefono } from '../lib/sitio';
+
+const cantidades = ['Menos de 1,000 piezas', '1,000 a 5,000 piezas', '5,000 a 10,000 piezas', '10,000 a 50,000 piezas', 'Más de 50,000 piezas', 'Aún no lo sé'];
+const acabados = ['Barniz mate o brillante (acuoso o UV)', 'Laminado plástico mate o brillante', 'Ventana de acetato', 'Hot stamping', 'Realce', 'No sé, recomiéndenme'];
+const entrada = 'mt-1 block w-full rounded-md border border-tinta/25 bg-white px-3 py-3 text-base shadow-sm focus:border-azul focus:outline-none focus:ring-2 focus:ring-azul/30 aria-[invalid=true]:border-magenta';
+const etiqueta = 'block font-semibold';
+---
+<Base
+  titulo="Solicitar cotización de cajas y empaques | Impresos LEAR CDMX"
+  descripcion="Cotiza tus cajas plegadizas, fajillas, exhibidores o empaques de cartón impresos. Envíanos medidas y cantidad y te respondemos. Dummy sin costo."
+>
+  <section class="bg-papel">
+    <div class="contenedor py-10 md:py-12">
+      <Migas items={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Cotización' }]} />
+      <h1 class="mt-4 text-4xl md:text-6xl">Solicita tu cotización</h1>
+      <p class="mt-3 max-w-2xl text-lg text-tinta/80">Llena los datos que tengas; si algo no lo sabes, déjalo en blanco y lo vemos juntos. Los campos con <span class="text-magenta" aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
+    </div>
+  </section>
+
+  <section class="py-10 md:py-14">
+    <div class="contenedor grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+      <form name="cotizacion" method="POST" action="/gracias/" data-netlify="true" netlify-honeypot="sitio-web" enctype="multipart/form-data" id="form-cotizacion" novalidate class="space-y-8">
+        <input type="hidden" name="form-name" value="cotizacion" />
+        <p class="hidden"><label>No llenar este campo: <input name="sitio-web" tabindex="-1" autocomplete="off" /></label></p>
+
+        <fieldset class="space-y-5">
+          <legend class="font-display text-2xl font-bold">1. Tus datos</legend>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div><label for="nombre" class={etiqueta}>Nombre <span class="text-magenta" aria-hidden="true">*</span></label>
+              <input id="nombre" name="nombre" type="text" required autocomplete="name" class={entrada} aria-describedby="nombre-error" />
+              <p id="nombre-error" class="error mt-1 hidden text-sm font-semibold text-magenta">Escribe tu nombre.</p></div>
+            <div><label for="empresa" class={etiqueta}>Empresa</label>
+              <input id="empresa" name="empresa" type="text" autocomplete="organization" class={entrada} /></div>
+            <div><label for="telefono" class={etiqueta}>Teléfono o WhatsApp <span class="text-magenta" aria-hidden="true">*</span></label>
+              <input id="telefono" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+()\s-]{8,}" class={entrada} aria-describedby="telefono-error" />
+              <p id="telefono-error" class="error mt-1 hidden text-sm font-semibold text-magenta">Escribe un teléfono válido (mínimo 8 dígitos).</p></div>
+            <div><label for="correo" class={etiqueta}>Correo electrónico <span class="text-magenta" aria-hidden="true">*</span></label>
+              <input id="correo" name="correo" type="email" required autocomplete="email" class={entrada} aria-describedby="correo-error" />
+              <p id="correo-error" class="error mt-1 hidden text-sm font-semibold text-magenta">Escribe un correo válido, por ejemplo nombre@empresa.com.</p></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="space-y-5">
+          <legend class="font-display text-2xl font-bold">2. Tu proyecto</legend>
+          <div><label for="producto" class={etiqueta}>Tipo de producto <span class="text-magenta" aria-hidden="true">*</span></label>
+            <select id="producto" name="producto" required class={entrada} aria-describedby="producto-error">
+              <option value="">Selecciona una opción</option>
+              {catalogo.categorias.map((c) => (
+                <optgroup label={c.nombre}>
+                  {catalogo.productos.filter((p) => p.categoria === c.id).map((p) => <option value={p.nombre} data-id={p.id}>{p.nombre}</option>)}
+                </optgroup>
+              ))}
+              <option value="Otro / estructura especial">Otro / estructura especial</option>
+            </select>
+            <p id="producto-error" class="error mt-1 hidden text-sm font-semibold text-magenta">Elige el tipo de producto.</p></div>
+
+          <div>
+            <p class={etiqueta} id="medidas-etiqueta">Medidas aproximadas del producto o la caja (cm)</p>
+            <div class="mt-1 grid grid-cols-3 gap-3" role="group" aria-labelledby="medidas-etiqueta">
+              <div><label for="largo" class="text-sm text-tinta/70">Largo</label><input id="largo" name="largo" type="number" min="0" step="0.1" inputmode="decimal" class={entrada} /></div>
+              <div><label for="ancho" class="text-sm text-tinta/70">Ancho</label><input id="ancho" name="ancho" type="number" min="0" step="0.1" inputmode="decimal" class={entrada} /></div>
+              <div><label for="alto" class="text-sm text-tinta/70">Alto</label><input id="alto" name="alto" type="number" min="0" step="0.1" inputmode="decimal" class={entrada} /></div>
+            </div>
+          </div>
+
+          <div><label for="cantidad" class={etiqueta}>Cantidad estimada <span class="text-magenta" aria-hidden="true">*</span></label>
+            <select id="cantidad" name="cantidad" required class={entrada} aria-describedby="cantidad-error cantidad-ayuda">
+              <option value="">Selecciona un rango</option>
+              {cantidades.map((c) => <option>{c}</option>)}
+            </select>
+            <p id="cantidad-ayuda" class="mt-1 text-sm text-tinta/70">El pedido mínimo depende del producto; te lo confirmamos en tu cotización.</p>
+            <p id="cantidad-error" class="error mt-1 hidden text-sm font-semibold text-magenta">Elige un rango de cantidad.</p></div>
+
+          <fieldset>
+            <legend class={etiqueta}>Acabados que te interesan</legend>
+            <div class="mt-2 grid gap-2 sm:grid-cols-2">
+              {acabados.map((a, i) => (
+                <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-papel-200 px-3 py-2 hover:border-tinta/40">
+                  <input type="checkbox" name="acabados[]" value={a} class="size-5 accent-azul" id={`acabado-${i}`} /> <span>{a}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class={etiqueta}>¿Ya tienes diseño? <span class="text-magenta" aria-hidden="true">*</span></legend>
+            <div class="mt-2 flex flex-wrap gap-2" id="diseno-grupo">
+              {['Sí, ya tengo diseño', 'No, aún no', 'Necesito ayuda con el diseño'].map((o, i) => (
+                <label class="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-papel-200 px-3 py-2 hover:border-tinta/40">
+                  <input type="radio" name="diseno" value={o} required class="size-5 accent-azul" id={`diseno-${i}`} /> <span>{o}</span>
+                </label>
+              ))}
+            </div>
+            <p id="diseno-error" class="error mt-1 hidden text-sm font-semibold text-magenta">Elige una opción.</p>
+          </fieldset>
+
+          <div><label for="archivo" class={etiqueta}>Diseño o foto de referencia (opcional)</label>
+            <input id="archivo" name="archivo" type="file" accept=".pdf,.ai,.eps,.jpg,.jpeg,.png,.zip" class="mt-1 block w-full rounded-md border border-dashed border-tinta/30 bg-papel p-3 text-base file:mr-3 file:rounded file:border-0 file:bg-tinta file:px-4 file:py-2 file:font-semibold file:text-white" aria-describedby="archivo-ayuda archivo-error" />
+            <p id="archivo-ayuda" class="mt-1 text-sm text-tinta/70">PDF, AI, EPS, JPG, PNG o ZIP de hasta 8 MB. Si pesa más, envíalo a <a class="font-semibold text-azul-700 underline" href={`mailto:${negocio.correoDiseno}`}>{negocio.correoDiseno}</a>.</p>
+            <p id="archivo-error" class="error mt-1 hidden text-sm font-semibold text-magenta">El archivo pesa más de 8 MB. Envíalo por correo a {negocio.correoDiseno} y continúa sin adjuntarlo.</p></div>
+
+          <div><label for="comentarios" class={etiqueta}>Comentarios</label>
+            <textarea id="comentarios" name="comentarios" rows="4" class={entrada} placeholder="¿Qué producto vas a empacar? ¿Para cuándo lo necesitas? ¿Algún material o color especial?"></textarea></div>
+        </fieldset>
+
+        <div>
+          <label class="flex cursor-pointer items-start gap-3">
+            <input type="checkbox" name="acepto-aviso" value="Sí" required id="aviso" class="mt-1 size-5 shrink-0 accent-azul" aria-describedby="aviso-error" />
+            <span>He leído y acepto el <a href="/aviso-de-privacidad/" target="_blank" class="font-semibold text-azul-700 underline">aviso de privacidad</a>. <span class="text-magenta" aria-hidden="true">*</span></span>
+          </label>
+          <p id="aviso-error" class="error mt-1 hidden text-sm font-semibold text-magenta">Debes aceptar el aviso de privacidad para enviar tu solicitud.</p>
+        </div>
+
+        <div id="resumen-errores" class="hidden rounded-md border-2 border-magenta bg-magenta/5 p-4 font-semibold text-magenta" role="alert" tabindex="-1"></div>
+        <button type="submit" class="btn-cotizar w-full text-lg sm:w-auto">Enviar solicitud de cotización <Icono nombre="flecha" /></button>
+      </form>
+
+      <aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
+        <div class="rounded-lg bg-tinta p-6 text-white">
+          <h2 class="text-2xl">¿Prefieres hablar con alguien?</h2>
+          <p class="mt-2 text-white/80">Escríbenos o llámanos y te atendemos directamente.</p>
+          <div class="mt-5 flex flex-col gap-3">
+            <a href={enlaceWhatsApp()} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="cotizacion" class="btn-whatsapp"><Icono nombre="whatsapp" /> WhatsApp</a>
+            <a href={enlaceTelefono} data-track="phone_click" data-ubicacion="cotizacion" class="btn border-2 border-white/40 text-white hover:bg-white hover:text-tinta"><Icono nombre="telefono" /> {negocio.telefono}</a>
+          </div>
+          <p class="mt-4 text-sm text-white/70">{negocio.horario.dias}, {negocio.horario.texto}</p>
+        </div>
+        <div class="rounded-lg bg-papel p-6">
+          <h2 class="text-2xl">¿Qué sigue?</h2>
+          <ol class="mt-3 list-decimal space-y-2 pl-5 text-tinta/80">
+            <li>Revisamos tu solicitud y te contactamos para aclarar detalles.</li>
+            <li>Te enviamos tu cotización.</li>
+            <li>Armamos un dummy sin costo para validar tu caja antes de producir.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('form-cotizacion') as HTMLFormElement;
+  const resumen = document.getElementById('resumen-errores')!;
+  const MAX = 8 * 1024 * 1024;
+
+  // Preseleccionar el producto si viene en la URL (?producto=id)
+  const id = new URLSearchParams(location.search).get('producto');
+  if (id) {
+    const opt = form.querySelector<HTMLOptionElement>(`#producto option[data-id="${CSS.escape(id)}"]`);
+    if (opt) opt.selected = true;
+  }
+
+  function marcar(el: HTMLElement, errorId: string, malo: boolean) {
+    el.setAttribute('aria-invalid', String(malo));
+    document.getElementById(errorId)?.classList.toggle('hidden', !malo);
+    return malo;
+  }
+  function validar() {
+    const errores: { campo: HTMLElement; texto: string }[] = [];
+    for (const [cid, eid] of [['nombre', 'nombre-error'], ['telefono', 'telefono-error'], ['correo', 'correo-error'], ['producto', 'producto-error'], ['cantidad', 'cantidad-error'], ['aviso', 'aviso-error']] as const) {
+      const el = document.getElementById(cid) as HTMLInputElement;
+      const valido = el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && el.checkValidity();
+      if (marcar(el, eid, !valido)) errores.push({ campo: el, texto: document.getElementById(eid)!.textContent! });
+    }
+    const radios = form.querySelectorAll<HTMLInputElement>('input[name="diseno"]');
+    const radioOk = [...radios].some((r) => r.checked);
+    document.getElementById('diseno-error')!.classList.toggle('hidden', radioOk);
+    if (!radioOk) errores.push({ campo: radios[0], texto: '¿Ya tienes diseño? Elige una opción.' });
+    const archivo = document.getElementById('archivo') as HTMLInputElement;
+    const grande = !!archivo.files?.[0] && archivo.files[0].size > MAX;
+    if (marcar(archivo, 'archivo-error', grande)) errores.push({ campo: archivo, texto: 'El archivo pesa más de 8 MB.' });
+    return errores;
+  }
+
+  form.addEventListener('submit', (e) => {
+    const errores = validar();
+    if (errores.length) {
+      e.preventDefault();
+      resumen.innerHTML = '';
+      const t = document.createElement('p'); t.textContent = `Revisa ${errores.length === 1 ? 'este campo' : `estos ${errores.length} campos`}:`; resumen.append(t);
+      const ul = document.createElement('ul'); ul.className = 'mt-2 list-disc pl-5 font-normal';
+      errores.forEach((er) => { const li = document.createElement('li'); li.textContent = er.texto; ul.append(li); });
+      resumen.append(ul); resumen.classList.remove('hidden'); resumen.focus();
+      return;
+    }
+    const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+    w.gtag?.('event', 'quote_form_submit', { producto: (document.getElementById('producto') as HTMLSelectElement).value });
+  });
+  form.addEventListener('change', (e) => {
+    const el = e.target as HTMLElement;
+    if (el.getAttribute('aria-invalid') === 'true' || el.getAttribute('name') === 'diseno') validar();
+  });
+</script>

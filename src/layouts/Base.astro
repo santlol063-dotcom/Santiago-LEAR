@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { negocio } from '../lib/sitio';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  imagenOg?: string;
+  schema?: object | object[];
+  noindex?: boolean;
+}
+const { titulo, descripcion, imagenOg = '/og-impresos-lear.jpg', schema, noindex = false } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL(imagenOg, Astro.site).href;
+const d = negocio.direccion;
+
+const negocioSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': new URL('/#negocio', Astro.site).href,
+  name: negocio.nombre,
+  legalName: negocio.razonSocial,
+  description: 'Fabricante de cajas plegadizas, fajillas, exhibidores y empaques de cartón impresos en Ciudad de México.',
+  url: new URL('/', Astro.site).href,
+  logo: new URL('/logo-impresos-lear.png', Astro.site).href,
+  image: og,
+  telephone: negocio.telefonoLink,
+  email: negocio.correo,
+  foundingDate: String(negocio.fundacion),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: d.calle.replace(/^Calle /, 'Calle '),
+    addressLocality: `${d.colonia.replace('Col. ', '')}, ${d.alcaldia.replace('Alcaldía ', '')}`,
+    addressRegion: d.ciudad,
+    postalCode: d.codigoPostal,
+    addressCountry: d.pais,
+  },
+  areaServed: 'MX',
+  hasCredential: { '@type': 'EducationalOccupationalCredential', name: negocio.iso.norma, recognizedBy: { '@type': 'Organization', name: negocio.iso.certificadora } },
+};
+if (negocio.geo.lat && negocio.geo.lng) negocioSchema.geo = { '@type': 'GeoCoordinates', latitude: negocio.geo.lat, longitude: negocio.geo.lng };
+if (negocio.horario.diasSchema.length) negocioSchema.openingHoursSpecification = { '@type': 'OpeningHoursSpecification', dayOfWeek: negocio.horario.diasSchema, opens: negocio.horario.abre, closes: negocio.horario.cierra };
+
+const schemas = [negocioSchema, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+const ga = /^G-[A-Z0-9]+$/.test(negocio.ga4) && negocio.ga4 !== 'G-XXXXXXXXXX' ? negocio.ga4 : null;
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#100e0f" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content={negocio.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+    {ga && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script>
+        <script is:inline define:vars={{ ga }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', ga);
+        </script>
+      </>
+    )}
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded focus:bg-amarillo focus:px-4 focus:py-2 focus:font-semibold">Saltar al contenido</a>
+    <Header />
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFlotante />
+    <Lightbox />
+    <script>
+      // Registro de conversiones: clics en WhatsApp y teléfono (GA4)
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
+        if (!el) return;
+        const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+        w.gtag?.('event', el.dataset.track, { ubicacion: el.dataset.ubicacion ?? '', link_url: (el as HTMLAnchorElement).href ?? '' });
+      });
+    </script>
+  </body>
+</html>

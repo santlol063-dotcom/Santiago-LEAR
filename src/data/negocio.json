@@ -1,0 +1,46 @@
+{
+  "_LEEME": "Datos de contacto del negocio. Cambia aquí teléfono, WhatsApp, correo u horario y se actualiza en todo el sitio.",
+  "nombre": "Impresos LEAR",
+  "razonSocial": "Impresos LEAR, S.A. de C.V.",
+  "sitioUrl": "https://impresoslear.netlify.app",
+  "fundacion": 2001,
+  "telefono": "55 5443 4790",
+  "telefonoLink": "+525554434790",
+  "telefonoLineas": "55 5443 4790 al 92",
+  "whatsapp": "525554434790",
+  "whatsappConfirmado": false,
+  "whatsappMensaje": "Hola, me interesa cotizar cajas para mi producto.",
+  "correo": "ventas@impresoslear.com",
+  "correoDiseno": "diseno@impresoslear.com",
+  "correoPrivacidad": "direccion@impresoslear.com",
+  "direccion": {
+    "calle": "Calle Morelos 555-A",
+    "colonia": "Col. El Vergel",
+    "alcaldia": "Alcaldía Iztapalapa",
+    "ciudad": "Ciudad de México",
+    "codigoPostal": "09880",
+    "region": "CDMX",
+    "pais": "MX"
+  },
+  "geo": {
+    "lat": null,
+    "lng": null
+  },
+  "horario": {
+    "dias": "[DÍAS POR CONFIRMAR]",
+    "diasSchema": [],
+    "abre": "08:00",
+    "cierra": "17:00",
+    "texto": "8:00 a 17:00 h"
+  },
+  "tiempoEntrega": "[TIEMPO DE ENTREGA POR CONFIRMAR]",
+  "entregas": "[ENVÍOS / ENTREGAS POR CONFIRMAR]",
+  "formatoMaximo": "72 × 103 cm",
+  "iso": {
+    "norma": "ISO 9001:2015",
+    "certificadora": "Staregister",
+    "numero": "24MS240901",
+    "vigencia": "24 de septiembre de 2027"
+  },
+  "ga4": "G-XXXXXXXXXX"
+}

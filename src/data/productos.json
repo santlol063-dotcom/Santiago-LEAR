@@ -1,0 +1,403 @@
+{
+  "_LEEME": "Catálogo. Para agregar un producto: copia un bloque de 'productos', cambia los textos y pon su foto en src/assets/productos/ con el mismo nombre que escribas en 'imagen'.",
+  "categorias": [
+    {
+      "id": "cajas-plegadizas",
+      "nombre": "Cajas plegadizas"
+    },
+    {
+      "id": "fajillas",
+      "nombre": "Fajillas y cintillos"
+    },
+    {
+      "id": "exhibidores",
+      "nombre": "Exhibidores y microcorrugado"
+    },
+    {
+      "id": "tableros",
+      "nombre": "Tableros y carteras"
+    },
+    {
+      "id": "bolsas",
+      "nombre": "Bolsas y estructuras especiales"
+    }
+  ],
+  "productos": [
+    {
+      "id": "cajas-plegadizas-impresas",
+      "nombre": "Cajas plegadizas impresas",
+      "categoria": "cajas-plegadizas",
+      "destacado": true,
+      "imagen": "cat-cajas-plegadizas.png",
+      "alt": "Cajas plegadizas impresas junto a sus pliegos suajados antes del pegado",
+      "resumen": "Cajas de cartón impresas en offset y suajadas a la medida exacta de tu producto.",
+      "descripcion": "Fabricamos cajas plegadizas en distintos estilos: telescópicas, plegables, tipo bandeja, maletín, lonchera, charolas y cajas de alta seguridad para medicamentos y alimentos. Las imprimimos en selección de color o tintas directas y las entregamos suajadas y pegadas.",
+      "usos": [
+        "Productos de consumo",
+        "Alimentos",
+        "Farmacéutico",
+        "Cosméticos y cuidado personal"
+      ],
+      "materiales": [
+        "Cartón caple de 12 a 24 pts",
+        "Cartulina multicapa de 12 a 24 pts",
+        "Cartón chileno de 12 a 24 pts",
+        "Cartulina sulfatada de 12 a 24 pts",
+        "Cartones y cartulinas metalizados de 12 a 24 pts"
+      ],
+      "acabados": [
+        "Laminado plástico mate o brillante",
+        "Barniz mate o brillante, acuoso o UV (a plasta o a registro)",
+        "Ventana de acetato",
+        "Hot stamping y realce"
+      ],
+      "galeria": []
+    },
+    {
+      "id": "cajas-con-ventana",
+      "nombre": "Cajas con ventana de acetato",
+      "categoria": "cajas-plegadizas",
+      "destacado": true,
+      "imagen": "cajas-bebe-ventana.jpg",
+      "alt": "Cajas impresas con ventana de acetato para artículos de bebé",
+      "resumen": "Tu cliente ve el producto sin abrir la caja. Pegamos la ventana con ventanadora automática.",
+      "descripcion": "Cajas plegadizas con ventana de acetato (PVC) pegada en ventanadora automática. Ideales para mostrar el producto en anaquel sin abrir el empaque.",
+      "usos": [
+        "Juguetes",
+        "Artículos para bebé",
+        "Papelería",
+        "Regalos"
+      ],
+      "materiales": [
+        "Cartón caple de 12 a 24 pts",
+        "Cartulina sulfatada de 12 a 24 pts",
+        "Acetato (PVC) para ventana"
+      ],
+      "acabados": [
+        "Ventana de acetato",
+        "Laminado plástico mate o brillante",
+        "Barniz UV mate o brillante"
+      ],
+      "galeria": [
+        "cajas-papeleria-ventana.jpg",
+        "trabajo-cajas-munecas-ventana.png"
+      ]
+    },
+    {
+      "id": "cajas-para-alimentos",
+      "nombre": "Cajas para alimentos y repostería",
+      "categoria": "cajas-plegadizas",
+      "destacado": true,
+      "imagen": "cajas-panque-elote.jpg",
+      "alt": "Cajas impresas para panqué de elote",
+      "resumen": "Cajas para panqués, pasteles, galletas y botanas, con materiales grado alimenticio.",
+      "descripcion": "Cajas para la industria de alimentos y repostería, impresas con materiales de grado alimenticio. Podemos agregar ventana, asa o laminado para proteger tu producto y lucirlo en anaquel.",
+      "usos": [
+        "Panquelería y repostería",
+        "Galletas y botanas",
+        "Dulces y chocolates",
+        "Pastelerías"
+      ],
+      "materiales": [
+        "Cartón caple grado alimenticio",
+        "Cartulina sulfatada",
+        "Microcorrugado"
+      ],
+      "acabados": [
+        "Laminado plástico grado alimenticio",
+        "Barniz acuoso o UV",
+        "Ventana de acetato"
+      ],
+      "galeria": [
+        "cajas-pasteleria.jpg",
+        "cajas-alimentos-varios.jpg"
+      ]
+    },
+    {
+      "id": "cajas-farmaceuticas",
+      "nombre": "Cajas para farmacéutico y médico",
+      "categoria": "cajas-plegadizas",
+      "destacado": true,
+      "imagen": "cajas-medicas.jpg",
+      "alt": "Cajas impresas para guantes, jeringas y productos médicos",
+      "resumen": "Cajas para guantes, jeringas, medicamentos y material de curación, con cierre de seguridad.",
+      "descripcion": "Cajas plegadizas para la industria farmacéutica y de insumos médicos, incluyendo cajas de alta seguridad y exhibidores de mostrador.",
+      "usos": [
+        "Medicamentos",
+        "Guantes y jeringas",
+        "Material de curación",
+        "Productos de higiene"
+      ],
+      "materiales": [
+        "Cartón caple de 12 a 24 pts",
+        "Cartulina sulfatada de 12 a 24 pts"
+      ],
+      "acabados": [
+        "Barniz UV mate o brillante",
+        "Laminado plástico"
+      ],
+      "galeria": []
+    },
+    {
+      "id": "cajas-maletin",
+      "nombre": "Cajas para regalo y temporada",
+      "categoria": "cajas-plegadizas",
+      "destacado": false,
+      "imagen": "trabajo-cajas-regalo-asa.png",
+      "alt": "Cajas impresas tipo maletín con asa para regalo",
+      "resumen": "Cajas tipo maletín, lonchera y de temporada, con asa o charola interior.",
+      "descripcion": "Cajas con asa troquelada en la misma pieza, tipo lonchera o maletín, y cajas de temporada como las de rosca de Reyes, con charola interior para sujetar el producto.",
+      "usos": [
+        "Regalos y temporada",
+        "Rosca de Reyes y repostería",
+        "Kits promocionales"
+      ],
+      "materiales": [
+        "Cartón caple de 12 a 24 pts",
+        "Microcorrugado"
+      ],
+      "acabados": [
+        "Laminado plástico mate o brillante",
+        "Barniz UV"
+      ],
+      "galeria": [
+        "caja-rosca-de-reyes.jpg"
+      ]
+    },
+    {
+      "id": "cajas-para-juguetes",
+      "nombre": "Cajas para juguetes",
+      "categoria": "cajas-plegadizas",
+      "destacado": false,
+      "imagen": "cajas-juguete.jpg",
+      "alt": "Cajas impresas para juguetes con ventana y asa",
+      "resumen": "Empaques resistentes y llamativos para juguetes, con ventana, asa o charola interior.",
+      "descripcion": "Cajas para la industria juguetera: impresión a todo color, ventana de acetato, asas y estructuras interiores para sujetar las piezas.",
+      "usos": [
+        "Juguetes",
+        "Muñecas",
+        "Juegos de mesa"
+      ],
+      "materiales": [
+        "Cartón caple de 12 a 24 pts",
+        "Microcorrugado flauta E y F"
+      ],
+      "acabados": [
+        "Ventana de acetato",
+        "Laminado plástico",
+        "Barniz UV"
+      ],
+      "galeria": []
+    },
+    {
+      "id": "cajas-consumo",
+      "nombre": "Cajas para productos de consumo",
+      "categoria": "cajas-plegadizas",
+      "destacado": false,
+      "imagen": "cajas-te.jpg",
+      "alt": "Cajas impresas para té y bebidas en polvo",
+      "resumen": "Cajas para té, azúcar, palillos, popotes y productos de consumo diario.",
+      "descripcion": "Cajas plegadizas para productos de consumo de alta rotación, impresas en offset con colores consistentes en cada tiraje.",
+      "usos": [
+        "Té y café",
+        "Azúcar y endulzantes",
+        "Desechables",
+        "Productos de consumo"
+      ],
+      "materiales": [
+        "Cartón caple de 12 a 24 pts",
+        "Cartulina multicapa de 12 a 24 pts"
+      ],
+      "acabados": [
+        "Barniz acuoso o UV"
+      ],
+      "galeria": [
+        "cajas-azucar.jpg",
+        "cajas-palillos.jpg",
+        "caja-popotes.jpg",
+        "cajas-ecologicas.jpg"
+      ]
+    },
+    {
+      "id": "fajillas-y-cintillos",
+      "nombre": "Fajillas y cintillos",
+      "categoria": "fajillas",
+      "destacado": true,
+      "imagen": "cat-fajillas-cintillos.png",
+      "alt": "Fajillas y cintillos impresos para empaques de juguetes y productos",
+      "resumen": "Fajillas impresas para reforzar y decorar empaques de plástico o cartón.",
+      "descripcion": "Imprimimos fajillas y cintillos para reforzar tus empaques de plástico o cartón, con cortes y medidas a la medida de tus artículos. Los materiales que utilizamos son grado alimenticio.",
+      "usos": [
+        "Empaques de plástico",
+        "Alimentos",
+        "Bebidas",
+        "Juguetes"
+      ],
+      "materiales": [
+        "Cartón caple de 12 a 24 pts",
+        "Cartulina multicapa de 12 a 24 pts",
+        "Cartón chileno de 12 a 24 pts",
+        "Cartulina sulfatada de 12 a 24 pts",
+        "Metalizados de 12 a 24 pts",
+        "Microcorrugado"
+      ],
+      "acabados": [
+        "Laminado plástico",
+        "Barniz mate o brillante, acuoso o UV"
+      ],
+      "galeria": []
+    },
+    {
+      "id": "exhibidores-y-microcorrugado",
+      "nombre": "Exhibidores y cajas microcorrugadas",
+      "categoria": "exhibidores",
+      "destacado": true,
+      "imagen": "cat-exhibidores-corrugados.png",
+      "alt": "Exhibidores de mostrador, charolas y cajas microcorrugadas impresas",
+      "resumen": "Exhibidores de mostrador, charolas y cajas microcorrugadas para exhibir y embalar.",
+      "descripcion": "Fabricamos cajas microcorrugadas en flauta B, E y F, exhibidores de mostrador, cajas autoarmables, charolas y cajas con ventana. Pueden ir impresas en selección de color, tintas directas o sin impresión.",
+      "usos": [
+        "Punto de venta",
+        "Embalaje",
+        "Despensas y kits",
+        "Comercio electrónico"
+      ],
+      "materiales": [
+        "Microcorrugado flauta B, E y F",
+        "Doble pared"
+      ],
+      "acabados": [
+        "Barniz mate o brillante",
+        "Ventana con o sin acetato"
+      ],
+      "galeria": []
+    },
+    {
+      "id": "tableros-carteras-carteles",
+      "nombre": "Tableros, carteras y carteles",
+      "categoria": "tableros",
+      "destacado": false,
+      "imagen": "cat-tableros-carteras.png",
+      "alt": "Tableros de juego, carteras, carteles y folders impresos en cartón",
+      "resumen": "Tableros de juego, bases para repostería, carteras, pósters, folders, etiquetas y sobres.",
+      "descripcion": "Empalmamos distintos materiales para fabricar tableros de juego, bases para repostería y más. También imprimimos carteras, afiches, pósters, folders, etiquetas y sobres de cartón.",
+      "usos": [
+        "Juegos de mesa",
+        "Repostería",
+        "Material promocional",
+        "Papelería corporativa"
+      ],
+      "materiales": [
+        "Cartón caple de 12 a 24 pts",
+        "Cartulina multicapa de 12 a 24 pts",
+        "Cartón chileno de 12 a 24 pts",
+        "Cartulina sulfatada de 12 a 24 pts",
+        "Metalizados de 12 a 24 pts"
+      ],
+      "acabados": [
+        "Barniz UV o barniz máquina mate y brillante",
+        "Ventana"
+      ],
+      "galeria": []
+    },
+    {
+      "id": "bolsas-y-estructuras-especiales",
+      "nombre": "Bolsas de cartón y estructuras especiales",
+      "categoria": "bolsas",
+      "destacado": true,
+      "imagen": "cat-bolsas-estructuras.png",
+      "alt": "Bolsas de cartón, marbetes, rejillas y estructuras especiales impresas",
+      "resumen": "Bolsas de cartón, marbetes, rejillas y soportes: una alternativa a los empaques no biodegradables.",
+      "descripcion": "Bolsa de cartón, bolsa con asa, bolsa con cierre clic clok, bolsa doble pared, fajillas para bebidas, rejillas, soportes para rollos y cajas con estructura especial.",
+      "usos": [
+        "Tiendas y boutiques",
+        "Bebidas",
+        "Regalos",
+        "Productos a granel"
+      ],
+      "materiales": [
+        "Cartón caple de 12 a 24 pts",
+        "Cartulina sulfatada de 12 a 24 pts",
+        "Metalizados de 12 a 24 pts"
+      ],
+      "acabados": [
+        "Barniz UV o barniz máquina mate y brillante",
+        "Ventana"
+      ],
+      "galeria": []
+    },
+    {
+      "id": "cajas-cuidado-personal",
+      "nombre": "Cajas para cuidado personal y cosméticos",
+      "categoria": "cajas-plegadizas",
+      "destacado": false,
+      "imagen": "cajas-cuidado-personal.jpg",
+      "alt": "Cajas impresas para lociones y productos de cuidado personal",
+      "resumen": "Cajas para lociones, cosméticos y productos de cuidado personal, con acabados que destacan en anaquel.",
+      "descripcion": "Cajas plegadizas para la industria de cuidado personal y cosméticos. Combinamos impresión offset con barniz UV, laminado, hot stamping o realce para darle a tu producto una presentación premium.",
+      "usos": [
+        "Lociones y perfumes",
+        "Cosméticos",
+        "Cuidado personal"
+      ],
+      "materiales": [
+        "Cartulina sulfatada de 12 a 24 pts",
+        "Cartones y cartulinas metalizados de 12 a 24 pts",
+        "Cartón caple de 12 a 24 pts"
+      ],
+      "acabados": [
+        "Hot stamping y realce",
+        "Barniz UV mate o brillante (a plasta o a registro)",
+        "Laminado plástico"
+      ],
+      "galeria": []
+    },
+    {
+      "id": "cajas-electronica",
+      "nombre": "Cajas para electrónica y accesorios",
+      "categoria": "cajas-plegadizas",
+      "destacado": false,
+      "imagen": "cajas-electronica.jpg",
+      "alt": "Cajas impresas para soportes de televisión y accesorios electrónicos",
+      "resumen": "Cajas resistentes para electrónica, accesorios y ferretería ligera.",
+      "descripcion": "Cajas impresas en caple o microcorrugado para productos de electrónica y accesorios, con la resistencia necesaria para el transporte y una buena presentación en tienda.",
+      "usos": [
+        "Electrónica",
+        "Accesorios",
+        "Ferretería ligera"
+      ],
+      "materiales": [
+        "Cartón caple de 12 a 24 pts",
+        "Microcorrugado flauta B, E y F"
+      ],
+      "acabados": [
+        "Barniz UV",
+        "Laminado plástico"
+      ],
+      "galeria": []
+    },
+    {
+      "id": "envolturas-veladoras",
+      "nombre": "Envolturas para veladoras",
+      "categoria": "fajillas",
+      "destacado": false,
+      "imagen": "envolturas-veladoras.jpg",
+      "alt": "Envolturas impresas a todo color para veladoras",
+      "resumen": "Envolturas impresas a todo color para veladoras y productos cilíndricos.",
+      "descripcion": "Imprimimos envolturas y cintillos para veladoras y otros productos cilíndricos, con colores vivos y corte a la medida.",
+      "usos": [
+        "Veladoras",
+        "Productos cilíndricos",
+        "Artículos religiosos"
+      ],
+      "materiales": [
+        "Cartulina sulfatada de 12 a 24 pts",
+        "Cartulina multicapa de 12 a 24 pts"
+      ],
+      "acabados": [
+        "Barniz brillante o mate"
+      ],
+      "galeria": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { negocio, direccionCompleta } from '../lib/sitio';
+const actualizado = '[FECHA DE PUBLICACIÓN POR CONFIRMAR]';
+---
+<Base
+  titulo="Aviso de privacidad | Impresos LEAR"
+  descripcion="Aviso de privacidad de Impresos LEAR, S.A. de C.V. sobre el tratamiento de los datos personales recabados en este sitio web."
+>
+  <section class="py-10 md:py-14">
+    <div class="contenedor max-w-3xl">
+      <Migas items={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Aviso de privacidad' }]} />
+      <h1 class="mt-4 text-4xl md:text-5xl">Aviso de privacidad</h1>
+      <p class="mt-2 text-sm text-tinta/70">Última actualización: {actualizado}</p>
+      <div class="aviso mt-8 space-y-4 text-lg text-tinta/85">
+        <h2>Responsable de tus datos</h2>
+        <p><strong>{negocio.razonSocial}</strong> (“Impresos LEAR”), con domicilio en {direccionCompleta}, es responsable del tratamiento de los datos personales que nos proporciones a través de este sitio web, de conformidad con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y demás normativa aplicable.</p>
+
+        <h2>Datos que recabamos</h2>
+        <p>A través del formulario de cotización, WhatsApp, teléfono o correo electrónico podemos recabar: nombre, empresa, teléfono, correo electrónico, así como la información y los archivos de tu proyecto (medidas, cantidades, diseños o imágenes de referencia). No recabamos datos personales sensibles.</p>
+
+        <h2>Para qué usamos tus datos</h2>
+        <p>Finalidades necesarias para la relación que solicitas:</p>
+        <ul><li>Elaborar y enviarte la cotización que solicitas.</li><li>Contactarte para aclarar detalles de tu proyecto.</li><li>Dar seguimiento a tu pedido, producción y entrega.</li><li>Facturación y cumplimiento de obligaciones legales.</li></ul>
+        <p>Finalidad adicional (no necesaria): enviarte información sobre nuestros productos y servicios. Si no deseas que usemos tus datos para esta finalidad, puedes indicarlo en cualquier momento escribiendo a <a href={`mailto:${negocio.correoPrivacidad}`}>{negocio.correoPrivacidad}</a>.</p>
+
+        <h2>Transferencias</h2>
+        <p>No vendemos ni compartimos tus datos personales con terceros para fines propios de ellos. Podemos apoyarnos en proveedores que nos prestan servicios tecnológicos (por ejemplo, el alojamiento de este sitio y la recepción del formulario), quienes tratan los datos únicamente por cuenta nuestra. Solo comunicaremos tus datos a autoridades cuando la ley lo requiera.</p>
+
+        <h2>Tus derechos ARCO</h2>
+        <p>Tienes derecho a acceder a tus datos personales, rectificarlos, cancelarlos u oponerte a su tratamiento (derechos ARCO), así como a revocar tu consentimiento. Para ejercerlos, envía tu solicitud a <a href={`mailto:${negocio.correoPrivacidad}`}>{negocio.correoPrivacidad}</a> indicando tu nombre, un medio para responderte, el derecho que deseas ejercer y, en su caso, los documentos que acrediten tu identidad o representación. Te responderemos dentro de los plazos que establece la ley.</p>
+
+        <h2>Cookies y herramientas de análisis</h2>
+        <p>Este sitio puede utilizar Google Analytics para conocer de forma estadística cómo se usa (páginas visitadas, tipo de dispositivo, origen de la visita) y mejorar nuestros servicios. Esta herramienta utiliza cookies que puedes deshabilitar desde la configuración de tu navegador.</p>
+
+        <h2>Cambios a este aviso</h2>
+        <p>Cualquier cambio a este aviso de privacidad se publicará en esta misma página.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .aviso :global(h2) { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; padding-top: 0.75rem; color: var(--color-tinta); }
+  .aviso :global(ul) { list-style: disc; padding-left: 1.5rem; }
+  .aviso :global(li) { margin-top: 0.25rem; }
+  .aviso :global(a) { color: var(--color-azul-700); text-decoration: underline; font-weight: 600; }
+</style>

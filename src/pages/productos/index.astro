@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import CtaFinal from '../../components/CtaFinal.astro';
+import Migas from '../../components/Migas.astro';
+import { catalogo } from '../../lib/sitio';
+const conProductos = catalogo.categorias.filter((c) => catalogo.productos.some((p) => p.categoria === c.id));
+---
+<Base
+  titulo="Catálogo de cajas plegadizas y empaques de cartón | Impresos LEAR CDMX"
+  descripcion="Cajas plegadizas impresas, cajas con ventana, fajillas, exhibidores, microcorrugado, tableros y bolsas de cartón a la medida. Fabricación en Iztapalapa, CDMX."
+>
+  <section class="bg-papel">
+    <div class="contenedor py-10 md:py-14">
+      <Migas items={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Productos' }]} />
+      <h1 class="mt-4 text-4xl md:text-6xl">Cajas y empaques de cartón a la medida</h1>
+      <p class="mt-4 max-w-3xl text-lg text-tinta/80">Todo se fabrica a la medida de tu producto: elige el tipo de empaque que buscas y te cotizamos las medidas, el material y los acabados que necesites.</p>
+    </div>
+  </section>
+
+  <section class="py-10 md:py-14">
+    <div class="contenedor">
+      <div role="group" aria-label="Filtrar por categoría" class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0" id="filtros">
+        <button type="button" data-filtro="todos" aria-pressed="true" class="filtro">Todos</button>
+        {conProductos.map((c) => <button type="button" data-filtro={c.id} aria-pressed="false" class="filtro">{c.nombre}</button>)}
+      </div>
+      <p id="conteo" class="sr-only" aria-live="polite"></p>
+      <div id="catalogo" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {catalogo.productos.map((p) => <TarjetaProducto producto={p} nivel="h2" />)}
+      </div>
+      <div class="mt-12 rounded-lg border-2 border-dashed border-papel-200 p-6 text-center md:p-8">
+        <h2 class="text-2xl md:text-3xl">¿No ves lo que buscas?</h2>
+        <p class="mt-2 text-tinta/80">Fabricamos estructuras especiales a la medida. Cuéntanos qué necesitas empacar.</p>
+        <a href="/cotizacion/" class="btn-cotizar mt-5">Cotizar un proyecto especial</a>
+      </div>
+    </div>
+  </section>
+  <CtaFinal ubicacion="productos" />
+</Base>
+
+<style>
+  .filtro { white-space: nowrap; border-radius: 9999px; border: 2px solid var(--color-papel-200); padding: 0.55rem 1.1rem; font-weight: 600; min-height: 44px; background: white; }
+  .filtro:hover { border-color: var(--color-tinta); }
+  .filtro[aria-pressed='true'] { background: var(--color-tinta); border-color: var(--color-tinta); color: white; }
+</style>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('#filtros [data-filtro]');
+  const tarjetas = document.querySelectorAll<HTMLElement>('#catalogo [data-categoria]');
+  const conteo = document.getElementById('conteo')!;
+  function filtrar(cat: string) {
+    let n = 0;
+    tarjetas.forEach((t) => { const ver = cat === 'todos' || t.dataset.categoria === cat; t.hidden = !ver; if (ver) n++; });
+    botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === cat)));
+    conteo.textContent = `${n} productos`;
+  }
+  botones.forEach((b) => b.addEventListener('click', () => {
+    const cat = b.dataset.filtro!;
+    filtrar(cat);
+    const u = new URL(location.href);
+    if (cat === 'todos') u.searchParams.delete('categoria'); else u.searchParams.set('categoria', cat);
+    history.replaceState(null, '', u);
+  }));
+  const inicial = new URLSearchParams(location.search).get('categoria');
+  if (inicial && [...botones].some((b) => b.dataset.filtro === inicial)) filtrar(inicial);
+</script>

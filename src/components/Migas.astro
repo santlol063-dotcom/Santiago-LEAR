@@ -1,0 +1,19 @@
+---
+interface Props { items: { nombre: string; url?: string }[] }
+const { items } = Astro.props;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.nombre, ...(i.url ? { item: new URL(i.url, Astro.site).href } : {}) })),
+};
+---
+<nav aria-label="Ruta de navegación" class="text-sm text-tinta/70">
+  <ol class="flex flex-wrap items-center gap-1">
+    {items.map((i, n) => (
+      <li class="flex items-center gap-1">
+        {n > 0 && <span aria-hidden="true">/</span>}
+        {i.url ? <a href={i.url} class="hover:text-azul-700 hover:underline">{i.nombre}</a> : <span aria-current="page" class="text-tinta">{i.nombre}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
