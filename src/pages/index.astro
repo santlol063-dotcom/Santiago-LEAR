@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import FranjaCMYK from '../components/FranjaCMYK.astro';
 import TarjetaProducto from '../components/TarjetaProducto.astro';
-import { negocio, catalogo, enlaceWhatsApp, enlaceTelefono, direccionCompleta, enlaceComoLlegar, fotoProducto, anios } from '../lib/sitio';
+import { negocio, catalogo, enlaceWhatsApp, enlaceTelefono, hayWhatsApp, direccionCompleta, enlaceComoLlegar, fotoProducto, anios } from '../lib/sitio';
 import collage from '../assets/productos/portafolio-collage-general.png';
 import plantaGeneral from '../assets/planta/planta-vista-general.jpg';
 import kba from '../assets/planta/prensa-kba-detalle.jpg';
@@ -31,7 +31,7 @@ const procesos = [
 ];
 
 const pasos = [
-  { t: 'Cuéntanos tu proyecto', d: 'Medidas, cantidad y uso de tu caja. Por WhatsApp, teléfono o formulario.' },
+  { t: 'Cuéntanos tu proyecto', d: `Medidas, cantidad y uso de tu caja. ${hayWhatsApp ? 'Por WhatsApp, teléfono o formulario.' : 'Por teléfono, correo o formulario.'}` },
   { t: 'Diseño y dummy sin costo', d: 'Revisamos tu archivo o te ayudamos con el diseño, y armamos un dummy para validar la estructura.' },
   { t: 'Producción', d: 'Imprimimos, suajamos, pegamos y damos acabado en nuestra propia planta.' },
   { t: 'Entrega', d: 'Entregamos tus cajas listas para empacar tu producto en la fecha acordada.' },
@@ -66,9 +66,11 @@ const trabajos = [
         <p class="mt-5 max-w-xl text-lg text-tinta/80">Preprensa, impresión offset, suaje, pegado y acabados en un mismo sitio. Antes de producir, te entregamos un dummy sin costo para que valides tu caja.</p>
         <div class="mt-7 flex flex-col gap-3 sm:flex-row">
           <a href="/cotizacion/" class="btn-cotizar text-lg">Solicitar cotización <Icono nombre="flecha" /></a>
-          <a href={enlaceWhatsApp()} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="hero" class="btn-whatsapp text-lg"><Icono nombre="whatsapp" /> Escríbenos por WhatsApp</a>
+          {hayWhatsApp
+            ? <a href={enlaceWhatsApp()} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="hero" class="btn-whatsapp text-lg"><Icono nombre="whatsapp" /> Escríbenos por WhatsApp</a>
+            : <a href={enlaceTelefono} data-track="phone_click" data-ubicacion="hero" class="btn-borde text-lg"><Icono nombre="telefono" /> Llamar al {negocio.telefono}</a>}
         </div>
-        <p class="mt-4 text-sm text-tinta/70">¿Prefieres llamar? <a href={enlaceTelefono} data-track="phone_click" data-ubicacion="hero" class="font-semibold text-azul-700 underline underline-offset-2">{negocio.telefono}</a></p>
+        {hayWhatsApp && <p class="mt-4 text-sm text-tinta/70">¿Prefieres llamar? <a href={enlaceTelefono} data-track="phone_click" data-ubicacion="hero" class="font-semibold text-azul-700 underline underline-offset-2">{negocio.telefono}</a></p>}
       </div>
       <div class="relative">
         <Picture fallbackFormat="webp" src={collage} alt="Muestra de cajas plegadizas, exhibidores, bolsas y fajillas fabricadas por Impresos LEAR" formats={['avif', 'webp']} widths={[480, 760, 1100, 1500]} sizes="(min-width: 1024px) 560px, 94vw" loading="eager" fetchpriority="high" class="h-auto w-full drop-shadow-xl" />
@@ -206,7 +208,9 @@ const trabajos = [
         <p class="mt-4 max-w-xl text-lg text-white/80">Envíanos medidas aproximadas y cantidad, y te respondemos con una cotización. Si aún no tienes diseño, te ayudamos.</p>
         <div class="mt-7 flex flex-col gap-3 sm:flex-row">
           <a href="/cotizacion/" class="btn-cotizar text-lg">Solicitar cotización <Icono nombre="flecha" /></a>
-          <a href={enlaceWhatsApp()} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="cta-final" class="btn-whatsapp text-lg"><Icono nombre="whatsapp" /> WhatsApp</a>
+          {hayWhatsApp
+            ? <a href={enlaceWhatsApp()} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="cta-final" class="btn-whatsapp text-lg"><Icono nombre="whatsapp" /> WhatsApp</a>
+            : <a href={enlaceTelefono} data-track="phone_click" data-ubicacion="cta-final" class="btn border-2 border-white/40 text-white hover:bg-white hover:text-tinta text-lg"><Icono nombre="telefono" /> Llamar al {negocio.telefono}</a>}
         </div>
       </div>
       <ul class="space-y-4 rounded-lg bg-white/[0.06] p-6 ring-1 ring-white/10">

@@ -5,6 +5,9 @@ import type { ImageMetadata } from 'astro';
 export { negocio, catalogo };
 export type Producto = (typeof catalogo.productos)[number];
 
+/** true solo si negocio.json tiene un número de WhatsApp. Si está vacío, se ocultan todos los botones de WhatsApp. */
+export const hayWhatsApp = negocio.whatsapp.trim() !== '';
+
 /** Enlace de WhatsApp con mensaje prellenado. */
 export function enlaceWhatsApp(mensaje: string = negocio.whatsappMensaje) {
   return `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent(mensaje)}`;

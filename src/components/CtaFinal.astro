@@ -1,6 +1,6 @@
 ---
 import Icono from './Icono.astro';
-import { negocio, enlaceWhatsApp, enlaceTelefono } from '../lib/sitio';
+import { negocio, enlaceWhatsApp, enlaceTelefono, hayWhatsApp } from '../lib/sitio';
 interface Props { titulo?: string; texto?: string; mensaje?: string; ubicacion?: string }
 const { titulo = '¿Listo para cotizar tus cajas?', texto = 'Envíanos medidas aproximadas y cantidad, y te respondemos con una cotización. Si aún no tienes diseño, te ayudamos.', mensaje, ubicacion = 'cta-final' } = Astro.props;
 ---
@@ -9,11 +9,13 @@ const { titulo = '¿Listo para cotizar tus cajas?', texto = 'Envíanos medidas a
     <div class="max-w-2xl">
       <h2 class="text-3xl md:text-4xl">{titulo}</h2>
       <p class="mt-3 text-lg text-white/80">{texto}</p>
-      <p class="mt-2 text-white/80">O llámanos: <a href={enlaceTelefono} data-track="phone_click" data-ubicacion={ubicacion} class="font-semibold text-amarillo underline underline-offset-2">{negocio.telefono}</a></p>
+      {hayWhatsApp && <p class="mt-2 text-white/80">O llámanos: <a href={enlaceTelefono} data-track="phone_click" data-ubicacion={ubicacion} class="font-semibold text-amarillo underline underline-offset-2">{negocio.telefono}</a></p>}
     </div>
     <div class="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
       <a href="/cotizacion/" class="btn-cotizar text-lg">Solicitar cotización <Icono nombre="flecha" /></a>
-      <a href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion={ubicacion} class="btn-whatsapp text-lg"><Icono nombre="whatsapp" /> WhatsApp</a>
+      {hayWhatsApp
+        ? <a href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion={ubicacion} class="btn-whatsapp text-lg"><Icono nombre="whatsapp" /> WhatsApp</a>
+        : <a href={enlaceTelefono} data-track="phone_click" data-ubicacion={ubicacion} class="btn border-2 border-white/40 text-white hover:bg-white hover:text-tinta text-lg"><Icono nombre="telefono" /> Llamar al {negocio.telefono}</a>}
     </div>
   </div>
 </section>

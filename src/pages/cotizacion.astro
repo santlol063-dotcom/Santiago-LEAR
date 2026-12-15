@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Migas from '../components/Migas.astro';
-import { catalogo, negocio, enlaceWhatsApp, enlaceTelefono } from '../lib/sitio';
+import { catalogo, negocio, enlaceWhatsApp, enlaceTelefono, hayWhatsApp } from '../lib/sitio';
 
 const cantidades = ['Menos de 1,000 piezas', '1,000 a 5,000 piezas', '5,000 a 10,000 piezas', '10,000 a 50,000 piezas', 'Más de 50,000 piezas', 'Aún no lo sé'];
 const acabados = ['Barniz mate o brillante (acuoso o UV)', 'Laminado plástico mate o brillante', 'Ventana de acetato', 'Hot stamping', 'Realce', 'No sé, recomiéndenme'];
@@ -122,9 +122,9 @@ const etiqueta = 'block font-semibold';
       <aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
         <div class="rounded-lg bg-tinta p-6 text-white">
           <h2 class="text-2xl">¿Prefieres hablar con alguien?</h2>
-          <p class="mt-2 text-white/80">Escríbenos o llámanos y te atendemos directamente.</p>
+          <p class="mt-2 text-white/80">{hayWhatsApp ? 'Escríbenos o llámanos y te atendemos directamente.' : 'Llámanos y te atendemos directamente.'}</p>
           <div class="mt-5 flex flex-col gap-3">
-            <a href={enlaceWhatsApp()} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="cotizacion" class="btn-whatsapp"><Icono nombre="whatsapp" /> WhatsApp</a>
+            {hayWhatsApp && <a href={enlaceWhatsApp()} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="cotizacion" class="btn-whatsapp"><Icono nombre="whatsapp" /> WhatsApp</a>}
             <a href={enlaceTelefono} data-track="phone_click" data-ubicacion="cotizacion" class="btn border-2 border-white/40 text-white hover:bg-white hover:text-tinta"><Icono nombre="telefono" /> {negocio.telefono}</a>
           </div>
           <p class="mt-4 text-sm text-white/70">{negocio.horario.dias}, {negocio.horario.texto}</p>

@@ -1,6 +1,6 @@
 # Impresos LEAR — website
 
-Marketing website for **Impresos LEAR, S.A. de C.V.**, a folding-carton and cardboard packaging manufacturer in Iztapalapa, Mexico City. Its job is to get businesses to **request a quote, send a WhatsApp or call**.
+Marketing website for **Impresos LEAR, S.A. de C.V.**, a folding-carton and cardboard packaging manufacturer in Iztapalapa, Mexico City. Its job is to get businesses to **request a quote or call**.
 
 - Built with [Astro](https://astro.build) + [Tailwind CSS](https://tailwindcss.com). The output is plain static HTML: no server and no database. Hosting is free.
 - All visible text is in Spanish (Mexico).
@@ -12,7 +12,7 @@ Marketing website for **Impresos LEAR, S.A. de C.V.**, a folding-carton and card
 
 | What you want to change | File |
 |---|---|
-| Phone, WhatsApp, email, hours, address, Google Analytics ID, website address | `src/data/negocio.json` |
+| Phone, WhatsApp (optional), email, hours, address, Google Analytics ID, website address | `src/data/negocio.json` |
 | Products (add / edit / remove) | `src/data/productos.json` + photo in `src/assets/productos/` |
 | FAQ questions and answers | `src/data/preguntas.json` |
 | Privacy notice text | `src/pages/aviso-de-privacidad.astro` |
@@ -24,7 +24,7 @@ These are plain text files. Open them in any editor (VS Code, or even the GitHub
 Edit `src/data/negocio.json`:
 - `telefono`: how the number is displayed (`"55 5443 4790"`).
 - `telefonoLink`: the same number in international format with no spaces (`"+525554434790"`). This is what the "call" buttons dial.
-- `whatsapp`: country code + number, digits only (`"525554434790"`). Every WhatsApp button uses it.
+- `whatsapp`: **currently empty (`""`), because the business phone has no WhatsApp.** While it is empty, every WhatsApp button is hidden and those spots show a "Llamar" (call) button instead. If the business gets a WhatsApp number later, type it here as country code + number, digits only (for a Mexican mobile: `"5215512345678"`), and all WhatsApp buttons, including the floating one, come back on their own.
 - `whatsappMensaje`: the message pre-filled when someone taps WhatsApp.
 - `correo`: the sales email shown on the site. `correoDiseno`: the prepress/design email for large files.
 - `horario.dias` / `horario.texto`: hours as displayed (currently "Lunes a sábado", "8:00 a 17:00 h"). `horario.diasSchema`: the same days in English for Google.
@@ -84,7 +84,7 @@ The form already has everything Netlify needs.
 1. Buy or recover the domain. The company emails use **impresoslear.com**, so someone probably already pays for it: find out who manages it before buying another.
 2. Netlify: **Domain management → Add a domain** → follow the DNS instructions (point the domain to Netlify, or move DNS to Netlify). HTTPS is automatic.
    - ⚠️ If the domain also handles your email, **do not delete the existing MX records**, or email will stop working.
-3. Update `sitioUrl` in `src/data/negocio.json` to the real address (e.g. `https://www.impresoslear.com`) and redeploy. This fixes the sitemap, canonical links and WhatsApp previews.
+3. Update `sitioUrl` in `src/data/negocio.json` to the real address (e.g. `https://www.impresoslear.com`) and redeploy. This fixes the sitemap, canonical links and link previews in chat apps.
 
 ---
 
@@ -96,7 +96,7 @@ The form already has everything Netlify needs.
 
 | Event | When |
 |---|---|
-| `whatsapp_click` | any WhatsApp button (parameter `ubicacion` says which one) |
+| `whatsapp_click` | any WhatsApp button, only if a WhatsApp number is set (parameter `ubicacion` says which one) |
 | `phone_click` | any call button/link |
 | `quote_form_submit` | the quote form is submitted with valid data |
 | `generate_lead` | the thank-you page `/gracias/` loads (the main conversion) |
@@ -111,7 +111,6 @@ Search the project for `[` to find them all.
 
 | Placeholder | Where | Notes |
 |---|---|---|
-| WhatsApp number not verified | `negocio.json` → `whatsapp`, `whatsappConfirmado` | Currently 55 5443 4790. **Test it**: if it has no WhatsApp, visitors see an error |
 | Family story (hidden until filled) | `negocio.json` → `historiaFamilia` | Write 1–3 short paragraphs (separate paragraphs with `\n`). The "Nosotros" page shows it automatically once it isn't empty |
 | `[FECHA DE PUBLICACIÓN POR CONFIRMAR]` | `src/pages/aviso-de-privacidad.astro` | Date the privacy notice is published |
 | Google Analytics ID `G-XXXXXXXXXX` | `negocio.json` → `ga4` | See section 4 |
@@ -139,7 +138,7 @@ The name, address and phone (**NAP**) must match the website **exactly**:
 4. Verify the business (postcard, phone or video, whatever Google offers).
 5. Upload photos: facade (the `fachada-*` photos), plant, machinery and products. Add new ones every month.
 6. Add your products and services (the same names as the website catalog).
-7. Turn on messaging, and add the WhatsApp link once it is verified.
+7. Leave WhatsApp off the profile; the phone line is for calls only.
 8. Ask satisfied clients for **reviews**, and reply to every review.
 9. Once verified, copy the map coordinates into `negocio.json → geo`.
 

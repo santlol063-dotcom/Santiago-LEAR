@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
-import { negocio, enlaceWhatsApp, enlaceTelefono } from '../lib/sitio';
+import { negocio, enlaceWhatsApp, enlaceTelefono, hayWhatsApp } from '../lib/sitio';
 ---
 <Base titulo="¡Gracias! Recibimos tu solicitud | Impresos LEAR" descripcion="Recibimos tu solicitud de cotización." noindex>
   <section class="bg-papel">
@@ -11,7 +11,7 @@ import { negocio, enlaceWhatsApp, enlaceTelefono } from '../lib/sitio';
       <p class="mt-4 text-lg text-tinta/80">Revisaremos los datos de tu proyecto y te contactaremos para enviarte tu cotización. Nuestro horario de atención es {negocio.horario.dias}, {negocio.horario.texto}.</p>
       <p class="mt-3 text-tinta/80">Si tienes archivos de diseño pesados, envíalos a <a class="font-semibold text-azul-700 underline" href={`mailto:${negocio.correoDiseno}`}>{negocio.correoDiseno}</a>.</p>
       <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-        <a href={enlaceWhatsApp('Hola, acabo de enviar una solicitud de cotización desde su sitio web.')} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="gracias" class="btn-whatsapp"><Icono nombre="whatsapp" /> Escribir por WhatsApp</a>
+        {hayWhatsApp && <a href={enlaceWhatsApp('Hola, acabo de enviar una solicitud de cotización desde su sitio web.')} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="gracias" class="btn-whatsapp"><Icono nombre="whatsapp" /> Escribir por WhatsApp</a>}
         <a href={enlaceTelefono} data-track="phone_click" data-ubicacion="gracias" class="btn-borde"><Icono nombre="telefono" /> {negocio.telefono}</a>
       </div>
       <a href="/productos/" class="mt-8 inline-block font-semibold text-azul-700 underline">Seguir viendo productos</a>

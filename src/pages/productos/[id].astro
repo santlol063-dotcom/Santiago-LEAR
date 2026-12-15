@@ -5,7 +5,7 @@ import Icono from '../../components/Icono.astro';
 import Migas from '../../components/Migas.astro';
 import TarjetaProducto from '../../components/TarjetaProducto.astro';
 import CtaFinal from '../../components/CtaFinal.astro';
-import { catalogo, negocio, fotoProducto, nombreCategoria, enlaceWhatsApp, type Producto } from '../../lib/sitio';
+import { catalogo, negocio, fotoProducto, nombreCategoria, enlaceWhatsApp, enlaceTelefono, hayWhatsApp, type Producto } from '../../lib/sitio';
 
 export function getStaticPaths() {
   return catalogo.productos.map((p) => ({ params: { id: p.id }, props: { p } }));
@@ -59,7 +59,9 @@ const schema = {
           <p class="mt-4 text-lg text-tinta/80">{p.descripcion}</p>
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
             <a href={`/cotizacion/?producto=${encodeURIComponent(p.id)}`} class="btn-cotizar text-lg">Cotizar este producto <Icono nombre="flecha" /></a>
-            <a href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="producto" class="btn-whatsapp text-lg"><Icono nombre="whatsapp" /> Preguntar por WhatsApp</a>
+            {hayWhatsApp
+              ? <a href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="producto" class="btn-whatsapp text-lg"><Icono nombre="whatsapp" /> Preguntar por WhatsApp</a>
+              : <a href={enlaceTelefono} data-track="phone_click" data-ubicacion="producto" class="btn-borde text-lg"><Icono nombre="telefono" /> Llamar al {negocio.telefono}</a>}
           </div>
           <dl class="mt-8 divide-y divide-papel-200 border-y border-papel-200">
             <div class="py-4"><dt class="font-display text-xl font-bold">Ideal para</dt><dd class="mt-1 text-tinta/80">{p.usos.join(' · ')}</dd></div>

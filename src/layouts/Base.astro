@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
 import Lightbox from '../components/Lightbox.astro';
-import { negocio } from '../lib/sitio';
+import { negocio, hayWhatsApp } from '../lib/sitio';
 
 interface Props {
   titulo: string;
@@ -97,10 +97,10 @@ const ga = /^G-[A-Z0-9]+$/.test(negocio.ga4) && negocio.ga4 !== 'G-XXXXXXXXXX' ?
       <slot />
     </main>
     <Footer />
-    <WhatsAppFlotante />
+    {hayWhatsApp && <WhatsAppFlotante />}
     <Lightbox />
     <script>
-      // Registro de conversiones: clics en WhatsApp y teléfono (GA4)
+      // Registro de conversiones: clics en teléfono (y WhatsApp, si está activo) (GA4)
       document.addEventListener('click', (e) => {
         const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
         if (!el) return;

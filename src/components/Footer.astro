@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import logo from '../assets/marca/logo-lear.png';
 import Icono from './Icono.astro';
 import FranjaCMYK from './FranjaCMYK.astro';
-import { negocio, enlaceTelefono, enlaceWhatsApp, direccionCompleta, enlaceMapa } from '../lib/sitio';
+import { negocio, enlaceTelefono, enlaceWhatsApp, hayWhatsApp, direccionCompleta, enlaceMapa } from '../lib/sitio';
 const anio = new Date().getFullYear();
 ---
 <footer class="bg-tinta text-white/85">
@@ -30,7 +30,7 @@ const anio = new Date().getFullYear();
       <ul class="mt-3 space-y-3">
         <li><a class="flex gap-3 hover:text-amarillo" href={enlaceMapa} target="_blank" rel="noopener"><Icono nombre="mapa" class="mt-0.5 size-5 shrink-0" />{direccionCompleta}</a></li>
         <li><a class="flex gap-3 hover:text-amarillo" href={enlaceTelefono} data-track="phone_click" data-ubicacion="footer"><Icono nombre="telefono" class="mt-0.5 size-5 shrink-0" />{negocio.telefonoLineas}</a></li>
-        <li><a class="flex gap-3 hover:text-amarillo" href={enlaceWhatsApp()} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="footer"><Icono nombre="whatsapp" class="mt-0.5 size-5 shrink-0" />WhatsApp</a></li>
+        {hayWhatsApp && <li><a class="flex gap-3 hover:text-amarillo" href={enlaceWhatsApp()} target="_blank" rel="noopener" data-track="whatsapp_click" data-ubicacion="footer"><Icono nombre="whatsapp" class="mt-0.5 size-5 shrink-0" />WhatsApp</a></li>}
         <li><a class="flex gap-3 hover:text-amarillo" href={`mailto:${negocio.correo}`}><Icono nombre="correo" class="mt-0.5 size-5 shrink-0" />{negocio.correo}</a></li>
         <li class="flex gap-3"><Icono nombre="reloj" class="mt-0.5 size-5 shrink-0" />{negocio.horario.dias}, {negocio.horario.texto}</li>
       </ul>

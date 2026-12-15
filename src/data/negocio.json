@@ -1,5 +1,5 @@
 {
-  "_LEEME": "Datos de contacto del negocio. Cambia aquí teléfono, WhatsApp, correo u horario y se actualiza en todo el sitio.",
+  "_LEEME": "Datos de contacto del negocio. Cambia aquí teléfono, correo u horario y se actualiza en todo el sitio. WhatsApp: déjalo vacío (\"\") mientras no haya un número con WhatsApp; al escribir uno (ej. 5215512345678) aparecen los botones de WhatsApp.",
   "nombre": "Impresos LEAR",
   "razonSocial": "Impresos LEAR, S.A. de C.V.",
   "sitioUrl": "https://impresoslear.netlify.app",
@@ -7,8 +7,7 @@
   "telefono": "55 5443 4790",
   "telefonoLink": "+525554434790",
   "telefonoLineas": "55 5443 4790 al 92",
-  "whatsapp": "525554434790",
-  "whatsappConfirmado": false,
+  "whatsapp": "",
   "whatsappMensaje": "Hola, me interesa cotizar cajas para mi producto.",
   "correo": "ventas@impresoslear.com",
   "correoDiseno": "diseno@impresoslear.com",
